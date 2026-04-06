@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바로에젯 현장 전략 가이드 | 서울3사업부</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1a73e8;
+    --purple: #9334e6;
+    --green: #1e8e3e;
+    --amber: #f9ab00;
+    --red: #e8453c;
+    --navy: #0d1b3e;
+    --bg: #f8f9ff;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #5f6368;
+    --border: rgba(0,0,0,0.08);
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a3a7c 45%, #4a1a8c 100%);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(147,52,230,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.9);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #4cff91; }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 32px; font-weight: 900;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #a78bff; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);
+    padding: 4px 14px;
+  }
+  .hero-chip.green { background: rgba(30,142,62,0.3); border-color: rgba(76,255,145,0.4); color: #4cff91; }
+
+  /* ── WRAPPER ── */
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; margin-top: 36px;
+  }
+  .sec-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-title { font-size: 18px; font-weight: 700; color: var(--text); }
+
+  /* ── QA CARDS ── */
+  .qa-list { display: flex; flex-direction: column; gap: 10px; }
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .qa-card:hover { box-shadow: 0 4px 20px rgba(26,115,232,0.1); border-color: rgba(26,115,232,0.3); }
+  .qa-q {
+    background: linear-gradient(90deg, #f0f4ff, #f8f0ff);
+    padding: 13px 18px;
+    font-size: 13px; font-weight: 700;
+    color: #4a1a8c;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .qa-q-icon { flex-shrink: 0; font-size: 14px; }
+  .qa-a {
+    padding: 13px 18px;
+    font-size: 13px; line-height: 1.75; color: var(--text);
+  }
+  .qa-a strong { color: var(--blue); font-weight: 700; }
+  .qa-a .highlight { 
+    background: linear-gradient(90deg, #e8f0fe, #f3e8fd);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 6px 12px; margin-top: 8px;
+    font-size: 13px; font-weight: 500;
+  }
+
+  /* ── PATIENT GRID ── */
+  .patient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .pt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pt-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .pt-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .pt-card.blue::before { background: var(--blue); }
+  .pt-card.purple::before { background: var(--purple); }
+  .pt-card.green::before { background: var(--green); }
+  .pt-card.amber::before { background: var(--amber); }
+  .pt-card.red::before { background: var(--red); }
+  .pt-icon { font-size: 26px; margin-bottom: 10px; }
+  .pt-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .pt-why { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .pt-ref {
+    display: inline-block; margin-top: 8px;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 100px;
+    background: #e8f0fe; color: var(--blue);
+  }
+
+  /* ── EVIDENCE ── */
+  .ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .ev-title {
+    font-size: 14px; font-weight: 700;
+    color: var(--text); margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ev-row { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 8px; }
+  .ev-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .ev-dot.blue { background: var(--blue); }
+  .ev-dot.purple { background: var(--purple); }
+  .ev-text { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .ev-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .pill-blue { background: #e8f0fe; color: var(--blue); }
+  .pill-purple { background: #f3e8fd; color: var(--purple); }
+  .pill-amber { background: #fff3e0; color: #c47d00; }
+  .pill-green { background: #e6f4ea; color: var(--green); }
+
+  /* ── GUIDELINE BOX ── */
+  .gl-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 14px; }
+  .gl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .gl-org { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+  .gl-class { font-size: 36px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .gl-class.blue { color: var(--blue); }
+  .gl-class.purple { color: var(--purple); }
+  .gl-class.green { color: var(--green); }
+  .gl-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .stat-card {
+    background: linear-gradient(135deg, #f0f4ff, #f8f0ff);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-num { font-size: 28px; font-weight: 900; color: var(--blue); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 5px; line-height: 1.4; }
+
+  /* ── MENT CARDS ── */
+  .ment-list { display: flex; flex-direction: column; gap: 12px; }
+  .ment-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .ment-header {
+    padding: 10px 18px;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ment-header.blue { background: linear-gradient(90deg,#e8f0fe,#ede0ff); color: #1a50a8; }
+  .ment-header.purple { background: linear-gradient(90deg,#f3e8fd,#e8f0fe); color: #6a1db5; }
+  .ment-header.green { background: linear-gradient(90deg,#e6f4ea,#e8f0fe); color: #145a2c; }
+  .ment-body {
+    background: var(--surface);
+    padding: 16px 18px;
+    font-size: 13px; color: var(--text);
+    line-height: 1.8; font-style: italic;
+  }
+  .ment-body strong { font-style: normal; color: var(--blue); font-weight: 700; }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0d1b3e;
+    padding: 20px 32px;
+    text-align: center;
+  }
+  .footer p { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 640px) {
+    .ev-grid, .gl-row, .stat-row { grid-template-columns: 1fr; }
+    .patient-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> 출시 2일차 현장 가이드</div>
+    <h1>바로에젯 <span>현장 전략 가이드</span></h1>
+    <p class="hero-sub">남부3 이태우 소장 공유 내용 기반 · 서울3사업부 공용 자료</p>
+    <div class="hero-chips">
+      <div class="hero-chip">피타바스타틴 1mg + 에제티미브 10mg</div>
+      <div class="hero-chip">보험급여 4월 1일 적용</div>
+      <div class="hero-chip">17처 자문 → 9처 공감</div>
+      <div class="hero-chip green">삭감 이력 0건</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 섹션 1: QA -->
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div class="sec-title">원장님 현장 질문 TOP 6 — 반대극복 멘트</div>
+  </div>
+
+  <div class="qa-list">
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"저용량 에제티미브 복합제 써본 적 없는데?"</div>
+      <div class="qa-a">
+        원장님, 로수바·아토르바 저용량 복합제가 <strong>로컬 시장에서 3년 만에 두 자릿수 M/S</strong>를 차지했습니다. 에제티미브 기전 추가의 실력이 이미 검증된 겁니다. 피타바스타틴 환자군에서도 같은 흐름이 가능합니다.
+        <div class="highlight">포인트: "새 약이 아니라, 이미 검증된 기전의 조합입니다."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"이거 어떤 환자에서 써요? 피타 단일제 쓰는 환자 외에는?"</div>
+      <div class="qa-a">
+        <strong>7가지 우선 처방 환자군</strong>이 명확합니다. 특히 <strong>80세 이상 고령, 여성, 저체중, 근육통 이력</strong>이 있는 환자가 핵심 타겟입니다. 아래 환자 케이스 섹션을 참고하세요.
+        <div class="highlight">포인트: "원장님 외래에 고령 여성 분들 계시잖아요 — 거기서 시작해 보실 수 있습니다."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"스타틴 쓰다가 바꿔도 되는 환자예요?"</div>
+      <div class="qa-a">
+        스위칭도 가능하고, 신환도 가능합니다. 현재까지 <strong>에제티미브 복합제 초회 처방 시 삭감 이력 없습니다.</strong> ACC/AHA Class IIa, ESC Class I 근거로 초회 처방이 충분히 지지됩니다.
+        <div class="highlight">포인트: "바꾸는 케이스 + 신환 첫 처방 — 둘 다 가능한 유일한 저용량 복합제입니다."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"피타바스타틴은 효과 약한 거 아닌가요? 로수바·아토르바가 낫지 않나요?"</div>
+      <div class="qa-a">
+        한국인·아시아인은 <strong>낮은 용량에서도 동일한 LDL-C 강하 효과</strong>가 발현됩니다(Yang et al. PK 연구). 증량보다 기전 추가(에제티미브)가 부작용 리스크 없이 더 합리적인 선택입니다.
+        <div class="highlight">포인트: "로수바 20mg보다 피타바 1mg + 에제티미브가 한국인에겐 더 효율적입니다."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"부작용 때문에 바꾸는 케이스가 별로 없는데?"</div>
+      <div class="qa-a">
+        부작용 전환 케이스 외에도 <strong>예방적 처방 옵션</strong>으로 접근하세요. 근육통 이력, 고령, 여성 — 이런 환자는 바꾸기 전에 처음부터 안전하게 가는 게 낫습니다.
+        <div class="highlight">포인트: "부작용이 생기기 전에, 애초에 위험 환자는 저용량으로 시작하는 전략입니다."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q"><span class="qa-q-icon">❓</span>"신환에서 처음부터 써도 돼요?"</div>
+      <div class="qa-a">
+        네, 가능합니다. <strong>삭감 이력 없고, ESC Class I 가이드라인</strong>이 근거입니다. 경쟁사도 이미 첫 처방 메시지로 공략 중입니다. 먼저 선점하시는 게 유리합니다.
+        <div class="highlight">포인트: "경쟁사가 이미 신환 첫 처방으로 접근하고 있습니다. 선점이 중요합니다."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 섹션 2: 환자 케이스 -->
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div class="sec-title">우선 처방 환자 7대 케이스</div>
+  </div>
+
+  <div class="patient-grid">
+    <div class="pt-card blue">
+      <div class="pt-icon">👴</div>
+      <div class="pt-title">80세 이상 고령</div>
+      <div class="pt-why">고용량 스타틴 근육 독성 위험↑, 저용량 + 에제티미브 기전 추가가 안전하고 효과적</div>
+    </div>
+    <div class="pt-card purple">
+      <div class="pt-icon">👩</div>
+      <div class="pt-title">여성 환자</div>
+      <div class="pt-why">근육 부작용으로 스타틴 중단율 남성 대비 높음. 순응도↓, 치료 불만족↑</div>
+      <div class="pt-ref">USAGE Study</div>
+    </div>
+    <div class="pt-card green">
+      <div class="pt-icon">⚖️</div>
+      <div class="pt-title">저체중 (Low BMI)</div>
+      <div class="pt-why">체중 대비 스타틴 혈중 농도 상대적으로 높아 부작용 위험 증가</div>
+    </div>
+    <div class="pt-card amber">
+      <div class="pt-icon">🧬</div>
+      <div class="pt-title">아시아인</div>
+      <div class="pt-why">더 낮은 용량에서 동일 LDL-C 강하 달성 → 증량보다 기전 추가가 합리적</div>
+      <div class="pt-ref">Yang et al. PK 모델링</div>
+    </div>
+    <div class="pt-card red">
+      <div class="pt-icon">🫘</div>
+      <div class="pt-title">신기능/간기능 저하</div>
+      <div class="pt-why">고용량 스타틴 대사 부담↑, 저용량 복합제로 target LDL 달성 가능</div>
+    </div>
+    <div class="pt-card purple">
+      <div class="pt-icon">💪</div>
+      <div class="pt-title">CK↑ 또는 근육통 이력</div>
+      <div class="pt-why">스타틴 근육 부작용 이력 → 용량 줄이고 기전 추가로 치료 지속 전략</div>
+    </div>
+    <div class="pt-card green">
+      <div class="pt-icon">💊</div>
+      <div class="pt-title">약물 상호작용 위험군</div>
+      <div class="pt-why">타 약물과 상호작용 고려 시 스타틴 용량 최소화 + 에제티미브 병합 전략</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 섹션 3: 근거 -->
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div class="sec-title">핵심 근거 요약</div>
+  </div>
+
+  <div class="ev-grid" style="margin-bottom:16px;">
+    <div class="ev-card">
+      <div class="ev-title">👩 왜 여성인가? — USAGE Study</div>
+      <div class="ev-row"><div class="ev-dot blue"></div><div class="ev-text">여성은 근육 증상으로 인한 스타틴 중단율이 남성 대비 높음</div></div>
+      <div class="ev-row"><div class="ev-dot blue"></div><div class="ev-text">비스타틴 지질강하제 처방률도 남성 대비 낮아 치료 공백 존재</div></div>
+      <div class="ev-row"><div class="ev-dot blue"></div><div class="ev-text">콜레스테롤 치료 만족도 및 순응도 모두 남성 대비 낮음</div></div>
+      <div class="ev-tags">
+        <span class="pill pill-blue">Gender differences in statin use</span>
+        <span class="pill pill-purple">USAGE Study</span>
+      </div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-title">🧬 왜 아시아인인가? — Yang et al.</div>
+      <div class="ev-row"><div class="ev-dot purple"></div><div class="ev-text">아시아인은 서양인 대비 더 낮은 용량에서 동일 LDL-C 강하 효과 발현</div></div>
+      <div class="ev-row"><div class="ev-dot purple"></div><div class="ev-text">용량 증량보다 기전 추가(에제티미브)가 더 합리적인 치료 전략</div></div>
+      <div class="ev-row"><div class="ev-dot purple"></div><div class="ev-text">피타바 1mg도 한국인에서 충분한 효과 기대 가능</div></div>
+      <div class="ev-tags">
+        <span class="pill pill-purple">PMID: 21151159</span>
+        <span class="pill pill-amber">PMC4003309</span>
+        <span class="pill pill-blue">DOI: 10.1038/aps.2010.169</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 가이드라인 -->
+  <div class="gl-row">
+    <div class="gl-card">
+      <div class="gl-org">ACC/AHA (미국)</div>
+      <div class="gl-class blue">IIa</div>
+      <div class="gl-desc">에제티미브 복합제<br>강한 권고 등급 (Class IIa)</div>
+    </div>
+    <div class="gl-card">
+      <div class="gl-org">ESC (유럽심장학회)</div>
+      <div class="gl-class purple">I</div>
+      <div class="gl-desc">최고 권고 등급<br>초회 처방 지지</div>
+    </div>
+    <div class="gl-card" style="background: linear-gradient(135deg,#e6f4ea,#f0fff4);">
+      <div class="gl-org" style="color:var(--green);">삭감 이력</div>
+      <div class="gl-class green">0건</div>
+      <div class="gl-desc">에제티미브 복합제<br>초회 처방 삭감 없음</div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">로수바·아토르바<br>저용량 복합제 출시 회사수</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">두 자릿수</div>
+      <div class="stat-label">3년 내 에제티미브<br>복합제 로컬 M/S</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">9/17</div>
+      <div class="stat-label">동도시 자문<br>환자케이스 공감률</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 섹션 4: 영업 멘트 -->
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div class="sec-title">현장 바로 쓰는 영업 멘트</div>
+  </div>
+
+  <div class="ment-list">
+    <div class="ment-card">
+      <div class="ment-header blue">🎯 여성 / 고령 환자 어프로치</div>
+      <div class="ment-body">
+        "원장님, 70~80세 여성 환자분들 중에 스타틴 드시다가 다리 저리거나 근육통 호소하시는 분 계시지 않으세요? 그런 분들은 용량 올리기보다 <strong>에제티미브 기전 추가로 가시는 게 훨씬 안전합니다.</strong> 바로에젯 1/10mg이 그런 케이스에 딱 맞는 옵션입니다."
+      </div>
+    </div>
+    <div class="ment-card">
+      <div class="ment-header purple">🎯 신환 첫 처방 어프로치</div>
+      <div class="ment-body">
+        "원장님, 요즘 에제티미브 복합제 첫 처방도 <strong>삭감 이력이 전혀 없습니다.</strong> ESC에서는 Class I으로 가이드라인도 바뀌었고요. 처음부터 용량 부담 없이 두 가지 기전으로 시작하시면 환자 순응도도 훨씬 좋습니다."
+      </div>
+    </div>
+    <div class="ment-card">
+      <div class="ment-header green">🎯 아시아인 기전 설명 어프로치</div>
+      <div class="ment-body">
+        "원장님, 아시아인은 로수바스타틴 연구에서도 <strong>서양인보다 낮은 용량에서 동일한 LDL 강하</strong>가 됩니다. 그래서 피타바 1mg에 에제티미브 추가하는 게 굳이 로수바 고용량 가는 것보다 훨씬 합리적인 선택입니다."
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>
+    <strong>출처</strong> · 남부3 이태우 소장 내부 공유 자료 · USAGE Study (Gender differences in statin use) ·
+    Yang et al. PMID: 21151159 / PMC4003309 · ACC/AHA Guideline (Class IIa) · ESC Guideline (Class I)<br>
+    서울3사업부 · 대웅제약 ETC 로컬 서부1사무소 내부용
+  </p>
+</div>
+
+</body>
+</html>
